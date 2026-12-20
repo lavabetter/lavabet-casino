@@ -3,7 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LavaBet Casino 🌋 — Crypto Casino</title>
+<title>LavaBet Casino 🌋 — Crypto Casino, $100 Bonus</title>
+<meta name="description" content="LavaBet is an instant crypto casino: 8 original games, a $100 welcome bonus, no download needed. Claim the bonus and play right from your browser.">
+<link rel="canonical" href="https://lavabet.xyz/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LavaBet Casino">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="LavaBet Casino 🌋 — Crypto Casino, $100 Bonus">
+<meta property="og:description" content="8 original games, a $100 welcome bonus, no download. Play instantly in your browser.">
+<meta property="og:url" content="https://lavabet.xyz/">
+<meta property="og:image" content="https://lavabet.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LavaBet crypto casino">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LavaBet Casino 🌋 — Crypto Casino, $100 Bonus">
+<meta name="twitter:description" content="8 original games, a $100 welcome bonus, no download. Play instantly in your browser.">
+<meta name="twitter:image" content="https://lavabet.xyz/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LavaBet Casino","url":"https://lavabet.xyz/","description":"Instant crypto casino with 8 original games and a $100 welcome bonus."},{"@type":"VideoGame","name":"LavaBet Casino","url":"https://lavabet.xyz/","description":"Browser crypto casino: 8 instant games, $100 welcome bonus, no download.","applicationCategory":"Game","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"inLanguage":"en"}]}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪙</text></svg>">
 <style>
 :root{
@@ -588,6 +609,8 @@ const S={
   bonusExpired:false, muted:false, started:now(),
   vip:0,
   wd:{fee:10,attempts:0,referred:0,feePaid:false,fxN:0},
+  // solanaState: {chain:'mainnet-beta',slot:177xxx, lastUpdate:now()},
+  solana:{chain:'mainnet-beta',slot:178392,lastUpdate:Date.now()},
 };
 const VIP=[
   {name:'🥉 Bronze',req:0},{name:'🥈 Silver',req:500},{name:'🥇 Gold',req:2500},
@@ -1839,6 +1862,53 @@ if(!restored){
 }
 // expose for testing / easter eggs
 window.LavaBet={S,openDeposit,openWithdraw,resetAll,sync};
+</script>
+<script>
+/* LavaBet private traffic counter — counts every visit; stats panel shows only with ?lbadmin=<secret> */
+(function () {
+  var API = "https://soldrop.lol";
+  function adminOn() { try { return localStorage.getItem("lavabet_admin") === "1"; } catch (e) { return false; } }
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has("lbadmin")) {
+      var v = (q.get("lbadmin") || "").toLowerCase();
+      try { if (v === "off" || v === "0" || v === "") localStorage.removeItem("lavabet_admin"); else localStorage.setItem("lavabet_admin", "1"); } catch (e) {}
+    }
+    fetch(API + "/lavabet-hit?r=" + encodeURIComponent(document.referrer || ""), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!adminOn()) return;
+        badge(d);
+        fetch(API + "/lavabet-counter", { cache: "no-store" }).then(function (r) { return r.json(); }).then(panel).catch(function () {});
+      })
+      .catch(function () {});
+  } catch (e) {}
+  function badge(d) {
+    if (document.getElementById("lb-admin")) return;
+    var b = document.createElement("div");
+    b.id = "lb-admin";
+    b.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:99999;background:rgba(10,14,23,.92);border:1px solid #00e0a4;color:#eef2ff;font:12px/1.4 'Segoe UI',sans-serif;padding:6px 10px;border-radius:10px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5);user-select:none";
+    b.textContent = "\u{1F441} " + d.total + " total · +" + d.today + " today";
+    b.onclick = function () { var p = document.getElementById("lb-admin-panel"); if (p) p.style.display = p.style.display === "none" ? "block" : "none"; };
+    document.body.appendChild(b);
+    var p = document.createElement("div");
+    p.id = "lb-admin-panel";
+    p.style.cssText = "position:fixed;left:10px;bottom:46px;z-index:99999;background:rgba(10,14,23,.96);border:1px solid rgba(255,255,255,.15);color:#eef2ff;font:12px/1.6 'Segoe UI',sans-serif;padding:12px 14px;border-radius:12px;min-width:230px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.6)";
+    document.body.appendChild(p);
+  }
+  function panel(c) {
+    var p = document.getElementById("lb-admin-panel");
+    if (!p) return;
+    var refs = Object.entries(c.refs || {}).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5)
+      .map(function (e) { return e[0] + " (" + e[1] + ")"; }).join("<br>") || "—";
+    p.innerHTML = "<b style='color:#00e0a4'>LavaBet counter (private)</b><br>" +
+      "Total hits: <b>" + c.total + "</b><br>" +
+      "Today: <b>" + c.today + "</b><br>" +
+      "Last hit: " + (c.last ? new Date(c.last).toLocaleString() : "—") + "<br>" +
+      "Top referrers:<br>" + refs + "<br>" +
+      "<span style='color:#5d6885'>?lbadmin=off hides this · counts everyone, panel is only for you</span>";
+  }
+})();
 </script>
 </body>
 </html>
