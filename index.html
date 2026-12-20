@@ -1506,7 +1506,6 @@ const COINS=[
   {id:'eth', sym:'Ξ', name:'Ethereum', addr:'0x80AA3776e0cf1cE2fa12452Cb8dc6E0C91e3b20e'},
   {id:'usdt',sym:'₮', name:'USDT',     addr:'0x911763c6557a3696c39890c9472d9f9364ca6646'},
   {id:'sol', sym:'◎', name:'Solana',   addr:'DFckwBjLHqeC5g6qbhW8WAoWzdJC4LqhFe'},
-  {id:'doge',sym:'Ð', name:'Dogecoin', addr:''},
   {id:'ltc', sym:'Ł', name:'Litecoin', addr:'ltc1qsaagg0mm7zxh2ycetdm4l7u4cgqh02p6eym0vr'},
 ];
 let depCoin=COINS[0],depAddr='';
@@ -1539,10 +1538,6 @@ function openDeposit(preset=25){
       <code id="depAddrTxt" style="font-size:12px;word-break:break-all;text-align:right;min-width:140px">${depAddr}</code>
     </div>
     <div class="feenote">⚡ Network fee: <b style="color:var(--mint)">$0.00</b> · Deposits credit in ~3s</div>
-  </div>
-  <div class="mactions" id="depActions">
-    <button class="btn g big" id="depSend" style="flex:2">💵 Deposit</button>
-    <button class="btn ghost" data-x>Later</button>
   </div>`,{width:560});
   const root=m.root;
   const refreshAddr=()=>{
