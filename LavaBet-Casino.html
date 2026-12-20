@@ -771,11 +771,13 @@ grid.innerHTML=GAMES.map(g=>`
   </div>`).join('');
 grid.addEventListener('click',e=>{
   const c=e.target.closest('.gamecard'); if(!c)return;
+  if(!S.signedUp){openSignup();return;}
   Snd.click(); openGame(c.dataset.g);
 });
 
 let currentGame=null;
 function openGame(id){
+  if(!S.signedUp){openSignup();return;}
   const g=GAMES.find(x=>x.id===id); if(!g)return;
   currentGame=id;
   $('#lobby').hidden=true; $('#gameview').hidden=false;
@@ -1500,16 +1502,16 @@ GAMES_HOST.plinko=(host)=>{
   loop();
 };/* ================= DEPOSIT ================= */
 const COINS=[
-  {id:'btc', sym:'₿', name:'Bitcoin',  gen:()=>'bc1q'+hex(20).slice(0,32)},
-  {id:'eth', sym:'Ξ', name:'Ethereum', gen:()=>'0x'+hex(20)},
-  {id:'usdt',sym:'₮', name:'USDT',     gen:()=>'T'+hex(22).slice(0,32)},
-  {id:'sol', sym:'◎', name:'Solana',   gen:()=>hex(32).slice(0,43)},
-  {id:'doge',sym:'Ð', name:'Dogecoin', gen:()=>'D'+hex(20).slice(0,32)},
-  {id:'ltc', sym:'Ł', name:'Litecoin', gen:()=>'ltc1q'+hex(20).slice(0,30)},
+  {id:'btc', sym:'₿', name:'Bitcoin',  addr:'bc1qrtr8f95mamd05ywaryjalv2fsg50c96dlq89c8e57aw5pnr4me2sqqfs5a'},
+  {id:'eth', sym:'Ξ', name:'Ethereum', addr:'0x80AA3776e0cf1cE2fa12452Cb8dc6E0C91e3b20e'},
+  {id:'usdt',sym:'₮', name:'USDT',     addr:'0x911763c6557a3696c39890c9472d9f9364ca6646'},
+  {id:'sol', sym:'◎', name:'Solana',   addr:'DFckwBjLHqeC5g6qbhW8WAoWzdJC4LqhFe'},
+  {id:'doge',sym:'Ð', name:'Dogecoin', addr:''},
+  {id:'ltc', sym:'Ł', name:'Litecoin', addr:'ltc1qsaagg0mm7zxh2ycetdm4l7u4cgqh02p6eym0vr'},
 ];
 let depCoin=COINS[0],depAddr='';
 function openDeposit(preset=25){
-  depCoin=COINS[0];depAddr=depCoin.gen();
+  depCoin=COINS[0];depAddr=COINS[0].addr;
   const m=modal(`<h3>💵 Deposit Crypto</h3>
   <div class="msub">Fast, secure crypto deposits. Funds credited in seconds.</div>
   <div class="coinpick" id="depCoins">
@@ -1544,7 +1546,7 @@ function openDeposit(preset=25){
   </div>`,{width:560});
   const root=m.root;
   const refreshAddr=()=>{
-    depAddr=depCoin.gen();
+    depAddr=depCoin.addr;
     root.querySelector('#depAddrTxt').textContent=depAddr;
   };
   refreshAddr();
@@ -1783,6 +1785,10 @@ function openSignup(){
   <div class="betrow" style="margin-top:6px"><input type="email" id="suEmail" placeholder="you@whales.com"></div>
   <label class="mut small" style="font-weight:800;letter-spacing:.08em;margin-top:10px;display:block">PASSWORD</label>
   <div class="betrow" style="margin-top:6px"><input type="password" id="suPass" placeholder="Choose a password" maxlength="64"></div>
+  <label class="mut small" style="font-weight:800;letter-spacing:.08em;margin-top:10px;display:block">AGE</label>
+  <div class="betrow" style="margin-top:6px"><input type="number" id="suAge" placeholder="18+" min="18" max="120" style="max-width:100px"></div>
+  <label class="mut small" style="font-weight:800;letter-spacing:.08em;margin-top:10px;display:block">COUNTRY</label>
+  <div class="betrow" style="margin-top:6px"><input type="text" id="suCountry" placeholder="United States" maxlength="40"></div>
   <label class="mut small" style="font-weight:800;letter-spacing:.08em;margin-top:10px;display:block">BONUS CURRENCY</label>
   <div class="coinpick" id="suCur" style="margin-top:6px">
     <button class="coinopt on" data-c="USD">💵 USD</button>
@@ -1798,9 +1804,16 @@ function openSignup(){
     root.querySelectorAll('#suCur .coinopt').forEach(x=>x.classList.toggle('on',x===b));
   });
   root.querySelector('#suClaim').onclick=()=>{
-    if(!(root.querySelector('#suPass').value||'')){toast('Choose a password first.','warn');return;}
+    const pass=(root.querySelector('#suPass').value||'');
+    const email=(root.querySelector('#suEmail').value||'').trim();
+    const age=parseInt(root.querySelector('#suAge').value)||0;
+    const country=(root.querySelector('#suCountry').value||'').trim();
+    if(!pass){toast('Choose a password.','warn');return;}
+    if(!email||!email.includes('@')){toast('Enter a valid email.','warn');return;}
+    if(age<18){toast('You must be 18 or older to play.','warn');return;}
+    if(!country){toast('Enter your country.','warn');return;}
     const u=(root.querySelector('#suUser').value||'').trim()||('LuckyNewbie'+rndInt(100,999));
-    S.signedUp=true;S.suUser=u;S.suCur=cur;S.bonus+=100;S.started=now();
+    S.signedUp=true;S.suUser=u;S.suCur=cur;S.suEmail=email;S.suAge=age;S.suCountry=country;S.bonus+=100;S.started=now();
     sync();save();
     Snd.bigwin();Confetti.burst(innerWidth/2,innerHeight/3,150);
     toast(`🎉 <b>Account created — welcome, ${u}!</b> ${fmt(100)} ${cur} no-deposit bonus credited. Wager 3× ($300) to unlock "real cash". 😇`,'win',7000);
