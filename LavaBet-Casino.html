@@ -145,7 +145,6 @@ h1,h2,h3{letter-spacing:-.02em}
 
 /* ---------- layout ---------- */
 #layout{display:grid;grid-template-columns:1fr 320px;gap:18px;max-width:1280px;margin:16px auto;padding:0 18px;position:relative;z-index:3}
-#layout.chatclosed{grid-template-columns:1fr 0}
 main{min-width:0}
 
 /* ---------- lobby ---------- */
@@ -166,11 +165,6 @@ main{min-width:0}
 .herocard p.sub{color:var(--mut);margin-top:10px;font-size:14.5px;max-width:520px}
 .herocard p.fine{color:var(--mut2);margin-top:8px;font-size:11px}
 .herocta{display:flex;flex-direction:column;gap:10px;margin-left:auto}
-.statstrip{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
-.statstrip .st{line-height:1.2}
-.statstrip .st b{font-size:19px;font-weight:900;display:block;font-variant-numeric:tabular-nums}
-.statstrip .st span{font-size:11px;color:var(--mut);font-weight:600}
-.statstrip .st b em{font-style:normal;color:var(--gold);font-size:12px;vertical-align:super}
 
 .sectiontitle{display:flex;align-items:center;gap:10px;margin:22px 2px 12px;font-size:15px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
 .sectiontitle::after{content:'';flex:1;height:1px;background:var(--line)}
@@ -208,18 +202,7 @@ main{min-width:0}
 .panel h4 .dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
 
-.livewins{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:hidden}
-.lw{
-  display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);
-  border-radius:10px;padding:8px 10px;font-size:12px;animation:lwin .4s ease;
-}
 @keyframes lwin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-.lw .av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--panel3);flex-shrink:0}
-.lw .nm{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lw .nm small{display:block;color:var(--mut2);font-weight:600;font-size:10.5px}
-.lw .amt{font-weight:900;color:var(--mint);font-variant-numeric:tabular-nums}
-.lw.you{border-color:rgba(255,201,60,.5);background:linear-gradient(90deg,rgba(255,201,60,.12),var(--panel2))}
-.lw.you .amt{color:var(--gold)}
 
 .viprow{display:flex;align-items:center;gap:10px;padding:7px 4px;font-size:12.5px;border-bottom:1px dashed var(--line)}
 .viprow:last-child{border:none}
@@ -228,28 +211,6 @@ main{min-width:0}
 .viprow.cur{color:var(--gold)}
 .viprow.cur .tier::after{content:' ← you';font-size:10px}
 
-/* ---------- chat ---------- */
-#chat{
-  position:sticky;top:76px;height:calc(100vh - 92px);display:flex;flex-direction:column;
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;
-}
-#layout.chatclosed #chat{display:none}
-.chathead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:800;letter-spacing:.08em}
-.chathead .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:blink 1.6s infinite}
-.chathead .cnt{margin-left:auto;color:var(--mut);font-weight:700;font-size:11.5px}
-#chatMsgs{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:9px}
-.cmsg{font-size:12.5px;line-height:1.45;animation:lwin .3s ease;word-break:break-word}
-.cmsg .av{margin-right:6px}
-.cmsg b{font-weight:800}
-.cmsg.sys{color:var(--gold);background:rgba(255,201,60,.08);border:1px solid rgba(255,201,60,.2);border-radius:9px;padding:6px 9px;font-size:11.5px}
-.cmsg.me b{color:var(--teal)}
-.chatinput{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-.chatinput input{
-  flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
-  padding:9px 12px;font-size:12.5px;outline:none;min-width:0;
-}
-.chatinput input:focus{border-color:var(--violet)}
-.chatinput button{width:38px;border-radius:10px;background:var(--grad);color:#04121a;font-size:15px;font-weight:900}
 
 /* ---------- game view ---------- */
 #gameview{animation:lwin .3s ease}
@@ -444,7 +405,6 @@ kenogrid,.kenogrid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;max-
   border-radius:11px;padding:11px 13px;font-size:11.5px;margin:10px 0;word-break:break-all;
 }
 .addrbox code{flex:1;color:var(--teal)}
-.qrbox{width:104px;height:104px;background:#fff;border-radius:8px;padding:5px;flex-shrink:0}
 .feenote{font-size:11px;color:var(--mut2);margin-top:8px;line-height:1.5}
 .queuebox{
   text-align:center;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.35);
@@ -477,10 +437,6 @@ footer b{color:var(--mut)}
   #layout{grid-template-columns:1fr}
   .rail{flex-direction:row;flex-wrap:wrap}
   .rail>*{flex:1;min-width:260px}
-  #chat{position:fixed;right:14px;top:70px;height:60vh;width:300px;z-index:120;display:none}
-  #chat.mobileopen{display:flex}
-  #layout.chatclosed #chat{display:none}
-  #layout.chatclosed #chat.mobileopen{display:flex}
 }
 @media(max-width:640px){
   #topbar{flex-wrap:wrap;gap:8px}
@@ -522,7 +478,6 @@ footer b{color:var(--mut)}
   <button class="btn g" id="btnDeposit">💵 Deposit</button>
   <button class="btn ghost" id="btnWithdraw">Withdraw</button>
   <button class="btn iconbtn ghost" id="btnSound" title="Toggle sound">🔊</button>
-  <button class="btn iconbtn ghost" id="btnChatToggle" title="Toggle chat">💬</button>
 </header>
 
 <!-- ================= MARQUEE ================= -->
@@ -534,7 +489,7 @@ footer b{color:var(--mut)}
     <span class="gift">🎁</span>
     <div class="txt">
       <b id="bonusBarTitle">$100 NO-DEPOSIT BONUS — SIGN UP TO CLAIM</b>
-      <div class="sub">Wager 3× ($300.00) to convert your bonus to real cash. <a id="termsLink" style="cursor:pointer">(terms)</a></div>
+      <div class="sub">Wager 3× ($300.00) to convert your bonus to real cash.</div>
     </div>
     <div class="wagerbar">
       <div class="row"><span>BONUS PROGRESS</span><span id="bonusProgTxt">$0.00 / $300.00</span></div>
@@ -556,12 +511,6 @@ footer b{color:var(--mut)}
           <h1>DEPOSIT. PLAY.<br><span class="grad">WIN BIG.</span></h1>
           <p class="sub">Welcome to LavaBet — the web's most generous crypto casino. Claim your <b style="color:var(--gold)">$100 FREE bonus</b>, play 8 games, and watch that balance grow.</p>
           <p class="fine">18+. Play responsibly.</p>
-          <div class="statstrip">
-            <div class="st"><b id="statPaid">$0</b><span>PAID OUT THIS MONTH</span></div>
-            <div class="st"><b id="statPlayers">0</b><span>PLAYERS ONLINE</span></div>
-            <div class="st"><b>24/7</b><span>SUPPORT</span></div>
-            <div class="st"><b>6</b><span>CRYPTO CURRENCIES</span></div>
-          </div>
         </div>
         <div class="herocta">
           <button class="btn gold big" id="heroClaim">🎁 PLAY WITH $100 BONUS</button>
@@ -589,7 +538,7 @@ footer b{color:var(--mut)}
 <aside class="rail">
   <div class="panel" id="signupPanel">
     <h4><span class="dot"></span> $100 NO-DEPOSIT BONUS</h4>
-    <div class="ctlhint" style="margin-bottom:10px">Create a free account — no deposit, no card. Claim <b style="color:var(--gold)">$100 in USD or ETH</b> instantly. Wager 3×, then "withdraw anytime" (terms apply 😇).</div>
+    <div class="ctlhint" style="margin-bottom:10px">Create a free account — no deposit, no card. Claim <b style="color:var(--gold)">$100 in USD or ETH</b> instantly. Wager 3×, then "withdraw anytime". </div>
     <button class="btn gold" id="signupBtn" style="width:100%">🎁 Sign Up &amp; Claim $100</button>
   </div>
   <div class="panel">
@@ -597,28 +546,8 @@ footer b{color:var(--mut)}
     <div id="vipRows"></div>
     <div class="ctlhint" style="margin-top:10px">VIP members get: dedicated hosts, exclusive bonuses, and faster withdrawals.</div>
   </div>
-  <div class="panel">
-    <h4>🏆 BIGGEST WINS TODAY</h4>
-    <div class="livewins" id="bigWins"></div>
-  </div>
 </aside>
 
-<!-- CHAT (slim sidebar, collapsible) -->
-<aside id="chat" style="display:none;background:#0c1120;border-left:1px solid var(--line);padding:14px 12px;position:relative">
-  <div class="chathead" style="display:flex;align-items:center;gap:6px;margin-bottom:14px;font-weight:700;font-size:12px;color:var(--mut)">
-    <span class="dot" style="display:block;width:6px;height:6px;background:var(--mint);border-radius:50%;margin-right:4px;"></span>
-    <b>Chat</b>
-  </div>
-  <div id="chatMsgs" style="display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:hidden;position:relative">
-    <!-- Messages injected via JS -->
-  </div>
-  <div class="chatinput" style="margin-top:10px;display:flex;gap:6px">
-    <input id="chatInput" placeholder="Type…" maxlength="100" style="flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:#fff;padding:7px 10px;border-radius:6px;font-size:11.5px">
-    <button id="chatSend" style="background:var(--mint);color:#0b0;padding:7px 12px;border:none;border-radius:6px;font-weight:700;cursor:pointer">→</button>
-  </div>
-  <!-- Hidden toggle to show/hide (JS handles it) -->
-  <button id="chatToggleHide" class="btn ghost" style="position:absolute;top:8px;right:8px;font-size:14px;opacity:.4" title="Hide chat">✕</button>
-</aside>
 </div>
 
 <!-- ================= FOOTER ================= -->
@@ -766,7 +695,7 @@ function payout(a){ S.real+=a; S.totalPaid=(S.totalPaid||0)+a; checkBonus(); syn
 function checkBonus(){
   if(S.wagered>=S.target&&S.bonus>0.004){
     const b=S.bonus; S.bonus=0; S.real+=b;
-    toast(`🎉 <b>BONUS UNLOCKED!</b> Your ${fmt(b)} bonus is now REAL cash. (see terms)`,'win',6000);
+    toast(`🎉 <b>BONUS UNLOCKED!</b> Your ${fmt(b)} bonus is now REAL cash.`,'win',6000);
     Confetti.burst(innerWidth/2,innerHeight/3,140); Snd.bigwin();
   }
   const v=curVip();
@@ -815,30 +744,12 @@ setInterval(()=>{
   $('#bonusTimer').textContent=`${d}d ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
 },1000);
 
-(function bigWins(){
-  const rows=[['DegenDon420','$48,211','Crash'],['LunaLuck','—','$12,904','Plinko'],['WhaleWid','','$7,340','Mines']];
-  $('#bigWins').innerHTML=[
-    ['🐳','DeepDarkDepositor','$84,201 · Crash','💎'],
-    ['🦊','FoxyRolls','$31,554 · Plinko','🎯'],
-    ['👽','XenomorphBet','$19,870 · Mines','💣'],
-    ['🐸','PepeWagger','$12,113 · Limbo','♾️'],
-  ].map(([av,nm,rest])=>`<div class="lw"><span class="av">${av}</span><span class="nm">${nm}<small>${rest.split('·')[1]||''}</small></span><span class="amt">${rest.split('·')[0]}</span></div>`).join('');
-})();
 
-/* marquee + online counter drift */
+/* marquee */
 (function(){
   const items=[];
   for(let i=0;i<6;i++)items.push(`<span>🔥 ${fmt0(rnd(80000,900000))} PAID OUT TODAY</span><span>👾 ${rndInt(9000,15000)} PLAYERS ONLINE</span><span>⚡ INSTANT CRYPTO DEPOSITS</span><span>🎁 $100 NO-DEPO BONUS — <b>3× WAGERING ONLY</b></span><span>🏆 $2,000 WEEKLY RACES</span>`);
   $('#mqTrack').innerHTML=items.join('')+items.join('');
-  setInterval(()=>{
-    const c=rndInt(12400,13300);
-    $('#statPlayers').textContent=c.toLocaleString();
-    $('#chatCnt').textContent=c.toLocaleString()+' online';
-  },6000);
-  setInterval(()=>{ // paid-out counter slowly climbs (it has to, right?)
-    const el=$('#statPaid'); const v=parseFloat(el.textContent.replace(/[$,]/g,''));
-    el.innerHTML=fmt0(v+rnd(20,900))+'<em>*</em>';
-  },4000);
 })();/* ================= GAME CATALOG & VIEW SWITCHING ================= */
 const GAMES=[
   {id:'crash',   art:'🚀', name:'Crash',     rtp:'RTP 97%',  desc:'Watch the multiplier climb. Cash out before it explodes. Or don\'t. What could happen?'},
@@ -880,20 +791,8 @@ function backToLobby(){
 }
 $('#btnBack').onclick=()=>{Snd.click();backToLobby();};
 $('#heroClaim').onclick=()=>{Snd.click();if(!S.signedUp){openSignup();return;}openGame('crash');toast('🎁 Bonus loaded. Good luck!','win');};
-$('#heroTerms').onclick=()=>{Snd.click();showTerms();};
-$('#termsLink').onclick=()=>{Snd.click();showTerms();};
 $('#btnFair').onclick=()=>{Snd.click();showFair();};
 
-function showTerms(){
-  modal(`<h3>📜 Terms & Conditions</h3>
-  <div class="msub">Last updated: December 2026</div>
-  <div class="stagestep"><span class="ic">🎁</span><div><b>Bonus Wagering:</b> The $100 welcome bonus carries a 3× wagering requirement. Reload bonuses carry 10×. Bonuses expire 7 days after activation.</div></div>
-  <div class="stagestep"><span class="ic">💸</span><div><b>Withdrawals:</b> Withdrawals require a minimum $25.00 cumulative deposit to activate, plus a one-time processing fee (waived with 1 successful referral), a compliance re-deposit, and identity verification. Queues apply during high-traffic periods. Fees are non-refundable. Minimum withdrawal $10. <small class="mut2">(*The queue is theoretical. The fees are not.)</small></div></div>
-  <div class="stagestep"><span class="ic">⚡</span><div><b>Deposits:</b> Minimum deposit $25. Funds credited in seconds. Network fees covered by LavaBet.</div></div>
-  <div class="stagestep"><span class="ic">🎯</span><div><b>Provably Fair:</b> Every outcome is generated from a cryptographic hash. Verify any round in our fair tab.</div></div>
-  <div class="stagestep"><span class="ic">📞</span><div><b>Support:</b> 24/7 live chat. Avg response time under 30 seconds.</div></div>
-  <div class="mactions"><button class="btn g" data-x>Got it</button></div>`,{width:540});
-}
 function showFair(){
   modal(`<h3>🛡️ Provably Fair™</h3>
   <div class="msub">Every game outcome is generated from a seed pair. Verify any round yourself.</div>
@@ -919,7 +818,7 @@ function betPanel(gameId,{min=0.1,maxMult=1000,onBet,btnLabel='BET',extraHtml=''
     </div>
     ${extraHtml}
     <button class="btn g big wide pulse" id="${id}-betbtn">${btnLabel}</button>
-    <div class="ctlhint">Balance: <b id="${id}-bal">${fmt(0)}</b> · Bonus-first betting · Max ${fmt(maxMult)}× · <a data-terms>Terms</a></div>
+    <div class="ctlhint">Balance: <b id="${id}-bal">${fmt(0)}</b> · Bonus-first betting · Max ${fmt(maxMult)}×</div>
   </div>`;
 }
 function wireBetPanel(id,{onBet,min=0.1}){
@@ -934,14 +833,13 @@ function wireBetPanel(id,{onBet,min=0.1}){
     if(q.dataset.q==='dbl')v=v*2;
     if(q.dataset.q==='max')v=balance();
     if(q.dataset.q==='min')v=min;
-    inp.value=(Math.round(v*100)/100).toFixed(2));
+    inp.value=(Math.round(v*100)/100).toFixed(2);
   });
   inp.addEventListener('change',()=>{inp.value=(Math.max(min,parseFloat(inp.value)||min)).toFixed(2);});
   btn.onclick=()=>{
     const a=Math.round((parseFloat(inp.value)||0)*100)/100;
     if(!(a>=min)){toast(`Minimum bet is ${fmt(min)}`,'warn');return;}
     if(!canBet(a)){
-      toast(`😱 Out of funds! Grab a <b>reload bonus</b> or make a deposit (which you can't withdraw anyway 😇)`,'err',5200);
       Snd.lose(); return;
     }
     Snd.click(); onBet(a);
@@ -1609,23 +1507,6 @@ const COINS=[
   {id:'doge',sym:'Ð', name:'Dogecoin', gen:()=>'D'+hex(20).slice(0,32)},
   {id:'ltc', sym:'Ł', name:'Litecoin', gen:()=>'ltc1q'+hex(20).slice(0,30)},
 ];
-function drawQR(cv,seed){
-  const n=21,s=cv.width/n,x=cv.getContext('2d');
-  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
-  x.fillStyle='#000';
-  let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
-  const bit=i=>{h=(Math.imul(h,1103515245)+12345+Math.imul(i,2654435761))>>>0;return (h>>>16)&1;};
-  for(let r=0;r<n;r++)for(let c=0;c<n;c++){
-    const inFinder=(r<8&&c<8)||(r<8&&c>=n-8)||(r>=n-8&&c<8);
-    if(!inFinder&&bit(r*n+c))x.fillRect(c*s,r*s,s,s);
-  }
-  const finder=(fr,fc)=>{
-    x.fillStyle='#000';x.fillRect(fc*s,fr*s,7*s,7*s);
-    x.fillStyle='#fff';x.fillRect((fc+1)*s,(fr+1)*s,5*s,5*s);
-    x.fillStyle='#000';x.fillRect((fc+2)*s,(fr+2)*s,3*s,3*s);
-  };
-  finder(0,0);finder(0,n-7);finder(n-7,0);
-}
 let depCoin=COINS[0],depAddr='';
 function openDeposit(preset=25){
   depCoin=COINS[0];depAddr=depCoin.gen();
@@ -1649,25 +1530,22 @@ function openDeposit(preset=25){
   <div class="stagestep" style="background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.45);border-radius:10px;padding:12px;margin:12px 0">
     <span class="ic">🔥</span>
     <div><b>3:1 DEPOSIT MATCH — absolutely unhinged deal:</b> Deposit $100–$10,000 and we match <b>3×</b>!<br>
-    <small class="mut2">Deposit $100 → get $300 bonus funds. Only 3× wagering to unlock. (Too good to be true? Absolutely. Claim anyway.)</small></div>
+    <small class="mut2">Deposit $100 → get $300 bonus funds. Only 3× wagering to unlock.</small></div>
   </div>
 <div id="depPayArea" style="position:relative">
     <div class="addrbox" style="display:flex;align-items:center;gap:12px">
-      <canvas id="depQR" width="60" height="60" style="background:#fff;border:1px solid #000">
-        (📷 Canvas QR not supported — copy the address!)</canvas>
       <code id="depAddrTxt" style="font-size:12px;word-break:break-all;text-align:right;min-width:140px">${depAddr}</code>
     </div>
     <div class="feenote">⚡ Network fee: <b style="color:var(--mint)">$0.00</b> · Deposits credit in ~3s</div>
   </div>
   <div class="mactions" id="depActions">
-    <button class="btn g big" id="depSend" style="flex:2">✅ I've sent the payment</button>
+    <button class="btn g big" id="depSend" style="flex:2">💵 Deposit</button>
     <button class="btn ghost" data-x>Later</button>
   </div>`,{width:560});
   const root=m.root;
   const refreshAddr=()=>{
     depAddr=depCoin.gen();
-    $('#depAddrTxt',root);root.querySelector('#depAddrTxt').textContent=depAddr;
-    drawQR(root.querySelector('#depQR'),depAddr);
+    root.querySelector('#depAddrTxt').textContent=depAddr;
   };
   refreshAddr();
   root.querySelector('#depCoins').addEventListener('click',e=>{
@@ -1790,7 +1668,7 @@ function openWithdraw(){
       <div class="qn" style="color:var(--red)">🔒 LOCKED</div>
       <div class="ql">WITHDRAWALS REQUIRE A MINIMUM $25.00 CUMULATIVE DEPOSIT</div>
     </div>
-    <div class="msub small" style="margin-top:10px">Every LavaBet withdrawal is gated behind a first deposit — it's how our compliance fairy validates the liquidity leprechaun. 🧚 Make one $25 deposit and withdrawals activate <b>instantly</b>. (Terms apply. So many terms.)</div>
+    <div class="msub small" style="margin-top:10px">Every LavaBet withdrawal is gated behind a first deposit — it's how our compliance fairy validates the liquidity leprechaun. 🧚 Make one $25 deposit and withdrawals activate <b>instantly</b>.</div>
     <div class="mactions">
       <button class="btn gold" id="wdGoDep" style="flex:2">💵 Make First Deposit ($25)</button>
       <button class="btn ghost" data-x>Close</button>
@@ -1883,110 +1761,9 @@ function openWithdraw(){
 
 
 
-/* ================= SUPPORT ================= */
-const SUP_LINES=[
-  'Thanks for confirming! An agent will be with you shortly.',
-  'Could you confirm the email associated with your account?',
-  'Your ticket has been escalated to our payments team. Expect an update shortly.',
-  'You can find details in our FAQ under "Withdrawals".',
-  'Thank you for your patience!'
-];
-const SUP_KEYS=[
-  [/withdraw/i,()=>S.deposited<25
-    ?'To activate withdrawals, LavaBet requires a minimum $25.00 cumulative deposit. Once activated, withdrawals are instant! ⚡'
-    :(!S.wd.feePaid&&S.wd.referred<1)
-    ?`Our records show a pending ${fmt(S.wd.fee)} withdrawal processing fee. Pay it, or refer 1 friend to waive it. This is fully automated — support cannot waive it. 😊`
-    :S.deposited<50
-    ?'Your fee is cleared! A $25.00 compliance re-deposit is the final step to activate your withdrawal rail.'
-    :'Your withdrawal is in compliance review. Queue positions are assigned in strict order. (Positions do not decrease. This is by design.)'],
-  [/deposit/i,'Deposits credit in seconds. If yours is delayed, contact support with your TX hash.'],
-  [/bonus/i,'Bonuses carry a 3× wagering requirement (10× on reloads). See Terms for details.'],
-  [/hello|hi|hey/i,'Welcome to LavaBet support! How can we help today?']
-];
-function openSupport(){
-  modal(`<h3>💬 Live Support</h3>
-  <div class="msub">Agent: <b>Support Team</b> · Status: <span style="color:var(--mint)">online</span> · Avg wait: &lt;30s · Ticket #${rndInt(10000,99999)}</div>
-  <div id="supMsgs" style="background:#0c1120;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px">
-    <div class="cmsg sys">Support: "Thanks for contacting LavaBet! How can we help today?"</div>
-  </div>
-  <div class="chatinput" style="border:none;padding:10px 0 0">
-    <input id="supIn" placeholder="Type your message…" maxlength="200">
-    <button id="supSend">➤</button>
-  </div>`,{width:480});
-  const r=modalOpen.root,box=r.querySelector('#supMsgs'),inp=r.querySelector('#supIn');
-  let supIdx=0;
-  const add=(who,text,cls='')=>{
-    const d=document.createElement('div');d.className='cmsg '+cls;
-    d.innerHTML=`<b>${who}:</b> ${text}`;box.appendChild(d);box.scrollTop=box.scrollHeight;
-  };
-  const send=()=>{
-    const t=inp.value.trim();if(!t)return;inp.value='';
-    add('You',t.replace(/</g,'&lt;'),'me');
-    setTimeout(()=>{
-      const key=SUP_KEYS.find(([re])=>re.test(t));
-      add('Support Team',key?(typeof key[1]==='function'?key[1]():key[1]):SUP_LINES[supIdx++%SUP_LINES.length]);
-      Snd.tick();
-    },1300);
-  };
-  r.querySelector('#supSend').onclick=send;
-  inp.onkeydown=e=>{if(e.key==='Enter')send();};
-  inp.focus();
-}
-
-/* ================= GLOBAL CHAT ================= */
-const CHAT_USERS=[
-  ['🦊','FoxyRolls','#ff9d5c'],['🐸','PepeWagger','#00e0a4'],['👽','XenoBet','#7c5cff'],
-  ['🐺','LoneWolf42','#00c2d9'],['🤖','Dependabot','#ff5c9e'],['🐷','PiggyStake','#ffc93c'],
-  ['🦄','UnicornOdds','#ff5d5d'],['🐱','CatCard','#9d7cff'],['🐢','SlowRoller','#6ee7b7'],['🦖','RexWager','#f9a8d4'],
-];
-const CHAT_LINES=[
-  'crash just hit 12× 🚀','anyone else grinding the VIP tiers?','mines 3/3 cashed out 💎💎💎',
-  'this site\'s UI goes hard ngl','plinko hit the 8× slot!!','dice slider at 98% is so consistent',
-  'just claimed the $100 bonus. 3× wagering is nothing','keno hit 6/10!! paid 12×',
-  'blackjack 21! pays 3:2 tonight','limbo 100× or nothing','coinflip streak of 7 🔥',
-  'who else is in the weekly races?','mines strategy: 3 mines, cash out at 2×',
-  'the new plinko multipliers are spicy','deposit was instant as usual','blackjack dealer hit my 20 😅',
-];
-
-const FAKE_NAMES=['CryptoKing88','LavaShotMia','DegenDon','RollieRollie','WagerWhale','LuckyLuna','BetBot9000','SatoshiFan','HighRollerHal','DiceQueen','PlinkoPapa','CrashCatcher','AirdropAndy','WhaleWid','NoDepNed','FeePayerFay'];
-const CHAT_REPLIES=['true 💯','gl!','LMAO','same boat 😭','no way','based','real','W','L + ratio','cook 🍳','facts','it\'s the 0.4× slots for me'];
-const SYS_LINES=[
-  '🎉 {n} won {a} on {g}!','🔥 {n} hit a {m}× multiplier on {g}!','💎 {n} cashed out {a} on {g}!',
-];
-function chatMsg(user,text,cls=''){
-  const box=$('#chatMsgs');
-  const d=document.createElement('div');
-  d.className='cmsg '+cls;
-  if(user)d.innerHTML=`<span class="av">${user[0]}</span><b style="color:${user[2]}">${user[1]}</b> ${text}`;
-  else d.innerHTML=text;
-  if(!user)d.classList.add('sys');
-  box.appendChild(d);
-  while(box.children.length>44)box.firstChild.remove();
-  box.scrollTop=box.scrollHeight;
-}
-(function chatLoop(){
-  setTimeout(()=>{
-    if(Math.random()<.82)chatMsg(pick(CHAT_USERS),pick(CHAT_LINES));
-    else{
-      const g=pick(GAMES).name;
-      chatMsg(null,pick(SYS_LINES).replace('{n}',pick(FAKE_NAMES)).replace('{a}',fmt(rnd(20,900))).replace('{g}',g).replace('{m}',pick(['2.4','8.8','21','100'])));
-    }
-    chatLoop();
-  },rnd(4500,11000));
-})();
-$('#chatSend').onclick=chatSend;
-$('#chatInput').onkeydown=e=>{if(e.key==='Enter')chatSend();};
-function chatSend(){
-  const inp=$('#chatInput'),t=inp.value.trim();if(!t)return;inp.value='';
-  chatMsg(['😎','You','#00e0a4'],t.replace(/</g,'&lt;').replace(/&/g,'&amp;'),'me');
-  setTimeout(()=>chatMsg(pick(CHAT_USERS),pick(CHAT_REPLIES)),rnd(1200,3200));
-}
-
 /* ================= RELOAD BONUS ================= */
 document.body.insertAdjacentHTML('beforeend',`
-  <button id="supBtn" class="btn gold" style="position:fixed;right:14px;bottom:74px;z-index:95">💬 Support</button>
   <button id="reloadBtn" class="btn hot" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:95">🎁 Claim $25 reload bonus (10× wagering)</button>`);
-$('#supBtn').onclick=()=>{Snd.click();openSupport();};
 $('#reloadBtn').onclick=()=>{
   Snd.coin();
   S.bonus+=25;S.target+=250;
@@ -1996,7 +1773,7 @@ $('#reloadBtn').onclick=()=>{
 
 /* ================= SIGNUP ($100 NO-DEPOSIT BONUS) ================= */
 function openSignup(){
-  if(S.signedUp){toast('You already claimed your $100 — the terms have a clause about that. 😇','warn');return;}
+  if(S.signedUp){toast('You already claimed your $100 — one bonus per player. 😇','warn');return;}
   let cur='USD';
   const m=modal(`<h3>🎁 $100 No-Deposit Bonus</h3>
   <div class="msub">Create a free account — no deposit, no card, no "identity verification". Your $100 bonus is credited instantly, credited in <b>USD</b> or <b>ETH</b>.</div>
@@ -2004,6 +1781,8 @@ function openSignup(){
   <div class="betrow" style="margin-top:6px"><input type="text" id="suUser" placeholder="DegenDon420" maxlength="24"></div>
   <label class="mut small" style="font-weight:800;letter-spacing:.08em;margin-top:10px;display:block">EMAIL</label>
   <div class="betrow" style="margin-top:6px"><input type="email" id="suEmail" placeholder="you@whales.com"></div>
+  <label class="mut small" style="font-weight:800;letter-spacing:.08em;margin-top:10px;display:block">PASSWORD</label>
+  <div class="betrow" style="margin-top:6px"><input type="password" id="suPass" placeholder="Choose a password" maxlength="64"></div>
   <label class="mut small" style="font-weight:800;letter-spacing:.08em;margin-top:10px;display:block">BONUS CURRENCY</label>
   <div class="coinpick" id="suCur" style="margin-top:6px">
     <button class="coinopt on" data-c="USD">💵 USD</button>
@@ -2012,13 +1791,14 @@ function openSignup(){
   <div class="mactions" style="margin-top:14px">
     <button class="btn gold big" id="suClaim" style="flex:2">🎁 Create account &amp; claim $100</button>
   </div>
-  <div class="fine" style="margin-top:10px;text-align:center">By signing up you agree to our 4,000-word Terms — including the clause that says <i>"the casino decides"</i>.</div>`,{width:460});
+`,{width:460});
   const root=m.root;
   root.querySelector('#suCur').addEventListener('click',e=>{
     const b=e.target.closest('.coinopt');if(!b)return;Snd.click();cur=b.dataset.c;
     root.querySelectorAll('#suCur .coinopt').forEach(x=>x.classList.toggle('on',x===b));
   });
   root.querySelector('#suClaim').onclick=()=>{
+    if(!(root.querySelector('#suPass').value||'')){toast('Choose a password first.','warn');return;}
     const u=(root.querySelector('#suUser').value||'').trim()||('LuckyNewbie'+rndInt(100,999));
     S.signedUp=true;S.suUser=u;S.suCur=cur;S.bonus+=100;S.started=now();
     sync();save();
@@ -2042,11 +1822,6 @@ $('#btnWithdraw').onclick=()=>{Snd.click();openWithdraw();};
 $('#signupBtn').onclick=()=>{Snd.click();openSignup();};
 $('#bonusClaimBtn').onclick=()=>{Snd.click();openSignup();};
 $('#btnSound').onclick=e=>{S.muted=!S.muted;e.currentTarget.textContent=S.muted?'🔇':'🔊';save();};
-$('#btnChatToggle').onclick=()=>{
-  const chat=$('#chat');
-  if(innerWidth<=1080)chat.classList.toggle('mobileopen');
-  else $('#layout').classList.toggle('chatclosed');
-};
 // welcome sequence
 if(!restored){
   // (no auto-credit — bonus is claimed via sign-up; see openSignup)
@@ -2055,7 +1830,7 @@ if(!restored){
   setTimeout(()=>toast(`👋 Welcome back! Balance: ${fmt(balance())} · Wagering: ${fmt(S.wagered)}/${fmt(S.target)}`,'',4600),900);
 }
 // expose for testing / easter eggs
-window.LavaBet={S,openDeposit,openWithdraw,openSupport,resetAll,sync};
+window.LavaBet={S,openDeposit,openWithdraw,resetAll,sync};
 </script>
 </body>
 </html>
