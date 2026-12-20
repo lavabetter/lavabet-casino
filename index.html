@@ -1878,6 +1878,7 @@ window.LavaBet={S,openDeposit,openWithdraw,resetAll,sync};
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!adminOn()) return;
+        if (!d || typeof d.total !== "number") return;
         badge(d);
         fetch(API + "/lavabet-counter", { cache: "no-store" }).then(function (r) { return r.json(); }).then(panel).catch(function () {});
       })
