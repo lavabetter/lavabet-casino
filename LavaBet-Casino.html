@@ -604,13 +604,19 @@ footer b{color:var(--mut)}
   </div>
 </aside>
 
-<!-- CHAT -->
-<aside id="chat">
-  <div class="chathead"><span class="dot"></span> GLOBAL CHAT <span class="cnt" id="chatCnt">12,847 online</span></div>
-  <div id="chatMsgs"></div>
-  <div class="chatinput">
-    <input id="chatInput" placeholder="Say something… (bots only)" maxlength="140">
-    <button id="chatSend">➤</button>
+<!-- CHAT (global sidebar) -->
+<aside id="chat" style="background:#0c1120;border-left:1px solid var(--line);padding:16px 14px;position:relative">
+  <div class="chathead" style="display:flex;align-items:center;gap:8px;margin-bottom:18px;font-weight:700;font-size:13px;color:var(--mut)">
+    <span class="dot" style="display:block;width:8px;height:8px;background:var(--mint);border-radius:50%;margin-right:6px;"></span>
+    <b>GLOBAL CHAT</b>
+    <span class="cnt" id="chatCnt" style="font-size:11px;color:var(--line2)">(bots only)</span>
+  </div>
+  <div id="chatMsgs" style="display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto;position:relative">
+    <!-- Messages injected via JS -->
+  </div>
+  <div class="chatinput" style="margin-top:14px;display:flex;gap:8px">
+    <input id="chatInput" placeholder="Say something… (bots only)" maxlength="140" style="flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#fff;padding:8px 12px;border-radius:8px;font-size:12.5px">
+    <button id="chatSend" style="background:var(--mint);color:#0b0;padding:8px 14px;border:none;border-radius:8px;font-weight:700;cursor:pointer">➤</button>
   </div>
 </aside>
 </div>
